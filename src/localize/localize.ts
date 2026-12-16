@@ -2,12 +2,15 @@ import * as en from './languages/en.json';
 import * as de from './languages/de.json';
 import * as se from './languages/se.json';
 import * as it from './languages/it.json';
+import * as ptBR from './languages/pt-BR.json';
 
 const languages = {
   en: en,
   de: de,
   se: se,
   it: it,
+  pt: ptBR,
+  pt_BR: ptBR,
 };
 
 export function localize(string: string, search = '', replace = ''): string {
