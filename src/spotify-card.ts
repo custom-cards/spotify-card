@@ -1,14 +1,12 @@
 import {
   LitElement,
   html,
-  customElement,
-  property,
-  internalProperty,
   CSSResult,
   TemplateResult,
   PropertyValues,
   css,
 } from 'lit-element';
+import { customElement, property, state } from 'lit-element/decorators.js';
 
 import { HomeAssistant, LovelaceCardEditor } from 'custom-card-helpers';
 
@@ -102,10 +100,10 @@ export class SpotifyCard extends LitElement {
   @property({ hasChanged: hasChangedCustom })
   public player?: CurrentPlayer;
 
-  @internalProperty({ hasChanged: hasChangedMediaPlayer })
+  @state({ hasChanged: hasChangedMediaPlayer })
   private _spotify_state?: HassEntity;
   
-  @internalProperty({ hasChanged: hasChangedMediaPlayer })
+  @state({ hasChanged: hasChangedMediaPlayer })
   private _connect_player_state?: HassEntity;
 
   private spotcast_connector!: ISpotcastConnector;
@@ -464,7 +462,7 @@ export class SpotifyCard extends LitElement {
   }
 
   protected render(): TemplateResult | void {
-    let warning = html``;
+    let warning: TemplateResult = html``;
     if (!this.isSpotcastInstalled()) {
       warning = this.showWarning(localize('common.show_missing_spotcast'));
     }
@@ -473,7 +471,7 @@ export class SpotifyCard extends LitElement {
     // }
 
     // Display loading screen if no content available yet
-    let content = html`<div>Loading...</div>`;
+    let content: TemplateResult = html`<div>Loading...</div>`;
     // Request playlist data if not loaded
     if (this.spotcast_connector.is_loaded()) {
       switch (this.getDisplayStyle()) {

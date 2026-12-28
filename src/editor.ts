@@ -1,13 +1,11 @@
 import {
   LitElement,
   html,
-  customElement,
-  property,
-  internalProperty,
   TemplateResult,
   CSSResult,
   css,
 } from 'lit-element';
+import { customElement, property, state } from 'lit-element/decorators.js';
 import { HomeAssistant, LovelaceCardEditor, fireEvent } from 'custom-card-helpers';
 
 import {
@@ -50,13 +48,13 @@ const options = {
 export class SpotifyCardEditor extends LitElement implements LovelaceCardEditor {
   @property({ type: Object }) public hass!: HomeAssistant;
 
-  @internalProperty() private config?: SpotifyCardConfig;
+  @state() private config?: SpotifyCardConfig;
 
-  @internalProperty() private _toggle?: boolean;
+  @state() private _toggle?: boolean;
 
   accounts: Array<string> = [];
 
-  @internalProperty()
+  @state()
   chromecast_devices: Array<string> = [];
 
   async connectedCallback(): Promise<void> {
